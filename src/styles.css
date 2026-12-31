@@ -1,0 +1,251 @@
+/* Every class and variable starts with "raa" so it never collides with the host app. */
+:where(.raa-root) {
+  --raa-bg: #ffffff;
+  --raa-fg: #1f2328;
+  --raa-muted: #59636e;
+  --raa-border: #848d97;
+  --raa-divider: #d8dee4;
+  --raa-active: #e7eefc;
+  --raa-accent: #1d4ed8;
+  --raa-danger: #b42318;
+  --raa-radius: 10px;
+  --raa-z: 1000;
+  color-scheme: light;
+}
+
+:where(.raa-root[data-theme='dark']) {
+  --raa-bg: #15181d;
+  --raa-fg: #e6edf3;
+  --raa-muted: #a3adba;
+  --raa-border: #6e7681;
+  --raa-divider: #30363d;
+  --raa-active: #26303f;
+  --raa-accent: #8ab4ff;
+  --raa-danger: #ff9a9d;
+  color-scheme: dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :where(.raa-root[data-theme='auto']) {
+    --raa-bg: #15181d;
+    --raa-fg: #e6edf3;
+    --raa-muted: #a3adba;
+    --raa-border: #6e7681;
+    --raa-divider: #30363d;
+    --raa-active: #26303f;
+    --raa-accent: #8ab4ff;
+    --raa-danger: #ff9a9d;
+    color-scheme: dark;
+  }
+}
+
+.raa-root {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  container: raa / inline-size;
+  color: var(--raa-fg);
+  font:
+    400 16px/1.4 system-ui,
+    -apple-system,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
+  text-align: start;
+}
+
+.raa-root[data-open] {
+  z-index: var(--raa-z);
+}
+
+.raa-root *,
+.raa-root *::before,
+.raa-root *::after {
+  box-sizing: border-box;
+}
+
+.raa-root .raa-field {
+  position: relative;
+}
+
+.raa-root .raa-input {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding-block: 8px;
+  padding-inline: 12px 48px;
+  border: 1px solid var(--raa-border);
+  border-radius: var(--raa-radius);
+  background: var(--raa-bg);
+  color: var(--raa-fg);
+  font: inherit;
+}
+
+.raa-root .raa-input::placeholder {
+  color: var(--raa-muted);
+  opacity: 1;
+}
+
+.raa-root .raa-input:disabled {
+  color: var(--raa-muted);
+  cursor: not-allowed;
+}
+
+.raa-root .raa-input[aria-invalid='true'] {
+  border-color: var(--raa-danger);
+}
+
+.raa-root .raa-input:focus-visible,
+.raa-root .raa-clear:focus-visible,
+.raa-root .raa-retry:focus-visible,
+.raa-root .raa-attribution a:focus-visible {
+  outline: 2px solid var(--raa-accent);
+  outline-offset: 1px;
+}
+
+.raa-root .raa-clear {
+  position: absolute;
+  inset-block: 2px;
+  inset-inline-end: 2px;
+  width: 40px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--raa-radius);
+  background: transparent;
+  color: var(--raa-muted);
+  font: inherit;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.raa-root .raa-popup {
+  position: absolute;
+  inset-inline: 0;
+  top: calc(100% + 4px);
+  display: flex;
+  flex-direction: column;
+  max-height: min(320px, var(--raa-space, 320px));
+  overflow: hidden;
+  border: 1px solid var(--raa-divider);
+  border-radius: var(--raa-radius);
+  background: var(--raa-bg);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 18%);
+}
+
+.raa-root[data-placement='top'] .raa-popup {
+  top: auto;
+  bottom: calc(100% + 4px);
+}
+
+.raa-root .raa-list {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 4px 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+}
+
+.raa-root .raa-option {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 44px;
+  margin: 0;
+  padding: 6px 12px;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: background-color 0.1s;
+}
+
+.raa-root .raa-option[aria-selected='true'] {
+  background: var(--raa-active);
+  box-shadow: inset 3px 0 0 var(--raa-accent);
+}
+
+.raa-root .raa-secondary {
+  color: var(--raa-muted);
+  font-size: 14px;
+}
+
+.raa-root mark {
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  font-weight: 700;
+}
+
+.raa-root .raa-status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  color: var(--raa-muted);
+  font-size: 14px;
+}
+
+.raa-root .raa-status[data-phase='error'] {
+  color: var(--raa-danger);
+}
+
+.raa-root .raa-retry {
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid var(--raa-border);
+  border-radius: var(--raa-radius);
+  background: var(--raa-bg);
+  color: var(--raa-accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.raa-root .raa-attribution {
+  flex: none;
+  padding: 6px 12px;
+  border-top: 1px solid var(--raa-divider);
+  color: var(--raa-muted);
+  font-size: 12px;
+  text-align: end;
+  white-space: nowrap;
+  overflow-x: auto;
+}
+
+.raa-root .raa-attribution > * + * {
+  margin-inline-start: 10px;
+}
+
+.raa-root .raa-attribution a {
+  display: inline-block;
+  padding-block: 4px;
+  color: inherit;
+}
+
+.raa-root .raa-live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@container raa (min-width: 560px) {
+  .raa-root .raa-option {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .raa-root .raa-option {
+    transition: none;
+  }
+}
